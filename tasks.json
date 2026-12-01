@@ -1,14 +1,7 @@
 [
     {
-        "id": "988e2880-bf94-4e90-9252-695c92d72506",
-        "description": "Demo",
-        "status": "open",
-        "createdAt": "2026-11-30T15:20:36.043423+00:00",
-        "updatedAt": "2026-11-30T15:20:36.043423+00:00"
-    },
-    {
         "id": "ec1ae549-0e47-4b9c-821e-bc38a52b6a50",
-        "description": "Test",
+        "description": "debugging notes",
         "status": "open",
         "createdAt": "2026-11-30T15:20:38.813169+00:00",
         "updatedAt": "2026-11-30T15:20:38.813169+00:00"
