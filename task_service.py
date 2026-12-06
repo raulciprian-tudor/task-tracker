@@ -22,19 +22,15 @@ def add():
     )
 
 
-def update_task(description):
+def update_task_description(description):
     """Update task description"""
     tasks = read_file("tasks.json")
-
-    print(f"tasks: {tasks}")
 
     matches = [
         task
         for task in tasks
         if description and task["description"].lower() == description
     ]
-
-    print(f"matches: {matches}")
 
     if len(matches) == 1:
         new_description = input("New description: ").strip().lower()
@@ -48,6 +44,34 @@ def update_task(description):
         else:
             print("Please provide a valid description.")
             new_description = input("New description: ").strip().lower()
+    elif len(matches) > 1:
+        print(f"Tasks matched: {matches}")
+    else:
+        print("No tasks matched.")
+
+
+def update_task_status(description):
+    """Update task status"""
+    tasks = read_file("tasks.json")
+
+    matches = [
+        task
+        for task in tasks
+        if description and task["description"].lower() == description
+    ]
+
+    if len(matches) == 1:
+        new_status = input("New status: ").strip().lower()
+        if new_status in ["done", "not done", "in progress"]:
+            for task in tasks:
+                if task["description"] == matches[0]["description"]:
+                    task["status"] = new_status
+
+            write_file_all("tasks.json", tasks)
+            print(f"tasks: {tasks}")
+        else:
+            print("Please provide a valid status.")
+            new_status = input("New status: ").strip().lower()
     elif len(matches) > 1:
         print(f"Tasks matched: {matches}")
     else:
@@ -68,14 +92,6 @@ def delete_task(prefix):
         print("No tasks matched.")
 
 
-def mark_task_as_done():
-    """Mark task as done"""
-
-
-def mark_in_progress():
-    """Mark task in progress"""
-
-
 def list_all_tasks(tasks):
     """Show all tasks"""
     if not tasks:
@@ -90,13 +106,15 @@ def list_all_tasks(tasks):
         print(f"{short_id:<8}  {task['status']:<{status_width}}  {task['description']}")
 
 
-def list_tasks_done():
+def list_tasks_by_status():
     """Show all tasks in done"""
+    user_input = input("Filter status by: ").strip().lower()
+    tasks = read_file("tasks.json")
 
+    if not tasks:
+        print("No tasks to show.")
+        return
 
-def list_tasks_not_done():
-    """Show all tasks in not-done"""
-
-
-def list_tasks_in_progress():
-    """Show all tasks in progress"""
+    for task in tasks:
+        if task["status"] == user_input:
+            print(f"{task['id'][:8]}  {task['status']}  {task['description']}")

@@ -1,16 +1,24 @@
-from file_service import read_file, read_file_by_status
-from task_service import add, delete_task, list_all_tasks, update_task
+from file_service import read_file
+from task_service import (
+    add,
+    delete_task,
+    list_all_tasks,
+    list_tasks_by_status,
+    update_task_description,
+    update_task_status,
+)
 
 
 def instructions():
     """Application manual"""
     print("----------- INSTRUCTIONS -----------")
     print("1. Add task")
-    print("2. Update task")
-    print("3. See all tasks")
-    print("4. See tasks by status")
-    print("5. Delete task")
-    print("6. EXIT")
+    print("2. Update task description")
+    print("3. Update task status")
+    print("4. See all tasks")
+    print("5. See tasks by status")
+    print("6. Delete task")
+    print("7. EXIT")
     print("------------------------------------")
 
 
@@ -21,13 +29,15 @@ while True:
         add()
     elif command == "2":
         description = input("Task description: ").strip().lower()
-        update_task(description)
+        update_task_description(description)
     elif command == "3":
-        list_all_tasks(read_file("tasks.json"))
+        description = input("Task description: ").strip().lower()
+        update_task_status(description)
     elif command == "4":
-        task_filter = input("Filter status by: ").strip().lower()
-        print(read_file_by_status("tasks.json", task_filter))
+        list_all_tasks(read_file("tasks.json"))
     elif command == "5":
+        list_tasks_by_status()
+    elif command == "6":
         prefix = input("Task ID: ").strip().lower()
         delete_task(prefix)
     if command == "exit":
